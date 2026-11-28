@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img" aria-labelledby="title">
+<title id="title">NXR SIGNAL</title>
+<defs>
+ <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6338F5"/><stop offset=".52" stop-color="#A34BFF"/><stop offset="1" stop-color="#F04DEB"/></linearGradient>
+ <linearGradient id="w" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#A78BFA"/><stop offset="1" stop-color="#E879F9"/></linearGradient>
+</defs>
+<g fill="none" stroke="url(#g)" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M32 184 C73 132 102 82 139 56 Q151 47 166 47 H205 Q217 47 226 58 L321 175 Q334 191 350 177 L393 138" stroke-width="34"/>
+ <path d="M72 210 C150 196 218 156 280 99 C316 66 348 39 390 30 C430 21 461 43 461 77 C461 112 435 142 404 165" stroke-width="15"/>
+ <path d="M150 226 L183 72 L226 72 L193 226 Z" fill="url(#g)" stroke="none"/>
+ <path d="M183 72 L276 190 Q288 205 306 205 H350 L254 79 Q244 65 226 65 H196 Z" fill="url(#g)" stroke="none"/>
+ <path d="M304 205 L350 205 L390 75 Q395 61 410 61 H433 L389 194 Q383 216 359 216 H322" fill="url(#g)" stroke="none"/>
+</g>
+<g fill="url(#w)"><rect x="302" y="77" width="16" height="35" rx="7"/><rect x="326" y="59" width="16" height="53" rx="7"/><rect x="350" y="39" width="16" height="73" rx="7"/></g>
+<path d="M490 34 V224" stroke="#A78BFA" stroke-width="2" opacity=".75"/>
+<text x="525" y="137" fill="#F8F6FF" font-family="Arial,Helvetica,sans-serif" font-size="108" font-weight="800" letter-spacing="3">NXR</text>
+<text x="530" y="207" fill="url(#w)" font-family="Arial,Helvetica,sans-serif" font-size="54" font-weight="500" letter-spacing="17">SIGNAL</text>
+</svg>
