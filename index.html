@@ -37,12 +37,13 @@ main{padding:30px clamp(16px,3vw,40px);max-width:1600px;width:100%;margin:auto}.
 <button data-view="calendar"><span class="ico">▣</span>Calendario</button>
 <button data-view="posts"><span class="ico">✎</span>Contenido</button>
 <button data-view="brands"><span class="ico">◉</span>Marcas</button>
+<button data-view="socials"><span class="ico">◎</span>Redes sociales</button>
 </nav>
 <div class="sidebar-bottom">Versión 0.1 · Datos guardados en este navegador<br><span style="color:var(--accent)">●</span> Local storage activo</div>
 </aside>
 <main>
 <section class="view active" id="dashboard">
-<div class="topbar"><div class="title"><h1>Resumen</h1><p>Un vistazo al rendimiento de tu contenido.</p></div><div class="actions"><button class="btn" id="exportBtn">↓ Exportar CSV</button><button class="btn primary" id="newPostBtn">＋ Crear publicación</button></div></div>
+<div class="topbar"><div class="title"><h1>Resumen</h1><p>Un vistazo al rendimiento de tu contenido.</p></div><div class="actions"><button class="btn" id="accountBtn">Iniciar sesión</button><button class="btn" id="exportBtn">↓ Exportar CSV</button><button class="btn primary" id="newPostBtn">＋ Crear publicación</button></div></div>
 <div class="demo-notice" id="demoNotice">Datos de demostración: las métricas precargadas no corresponden a cuentas conectadas. Sustitúyelas por tus registros reales.</div>
 <div class="filters"><select id="platformFilter"><option value="all">Todas las redes</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>YouTube</option><option>LinkedIn</option></select><select id="periodFilter"><option value="30">Últimos 30 días</option><option value="7">Últimos 7 días</option><option value="90">Últimos 90 días</option></select></div>
 <div class="kpis" id="kpis"></div>
@@ -65,8 +66,24 @@ main{padding:30px clamp(16px,3vw,40px);max-width:1600px;width:100%;margin:auto}.
 <div class="topbar"><div class="title"><h1>Marcas</h1><p>Organiza distintos clientes o proyectos.</p></div><div class="actions"><button class="btn primary" id="addBrand">＋ Añadir marca</button></div></div>
 <div class="brand-grid" id="brandCards"></div>
 </section>
+<section class="view" id="socials">
+<div class="topbar"><div class="title"><h1>Centro de redes</h1><p>Abre tus canales y administra las conexiones de cada marca.</p></div></div>
+<div class="social-intro card"><div><span class="small-label">NXR CONNECT</span><h2>Un solo lugar para todas tus plataformas</h2><p class="muted">Los accesos abren las plataformas oficiales. La publicación directa se habilita cuando se configuren las aplicaciones y permisos API de cada red.</p></div><span class="social-orbit">N</span></div>
+<div class="social-grid" id="socialGrid">
+<a class="social-card" href="https://business.facebook.com/" target="_blank" rel="noopener"><span class="social-symbol facebook">f</span><span><strong>Facebook</strong><small>Meta Business Suite</small></span><b>↗</b></a>
+<a class="social-card" href="https://business.instagram.com/" target="_blank" rel="noopener"><span class="social-symbol instagram">◎</span><span><strong>Instagram</strong><small>Instagram for Business</small></span><b>↗</b></a>
+<a class="social-card" href="https://www.tiktok.com/" target="_blank" rel="noopener"><span class="social-symbol tiktok">♪</span><span><strong>TikTok</strong><small>TikTok Studio</small></span><b>↗</b></a>
+<a class="social-card" href="https://studio.youtube.com/" target="_blank" rel="noopener"><span class="social-symbol youtube">▶</span><span><strong>YouTube</strong><small>YouTube Studio</small></span><b>↗</b></a>
+<a class="social-card" href="https://www.linkedin.com/" target="_blank" rel="noopener"><span class="social-symbol linkedin">in</span><span><strong>LinkedIn</strong><small>LinkedIn Page Admin</small></span><b>↗</b></a>
+<a class="social-card" href="https://business.pinterest.com/" target="_blank" rel="noopener"><span class="social-symbol pinterest">P</span><span><strong>Pinterest</strong><small>Pinterest Business</small></span><b>↗</b></a>
+<a class="social-card" href="https://business.x.com/" target="_blank" rel="noopener"><span class="social-symbol xnet">𝕏</span><span><strong>X</strong><small>X for Business</small></span><b>↗</b></a>
+<a class="social-card" href="https://business.whatsapp.com/" target="_blank" rel="noopener"><span class="social-symbol whatsapp">◉</span><span><strong>WhatsApp</strong><small>WhatsApp Business</small></span><b>↗</b></a>
+</div>
+<div class="card api-note"><div class="card-title"><h3>Estado de integraciones</h3><span>Configuración inicial</span></div><p><span class="connection-dot"></span> Accesos externos disponibles</p><p><span class="connection-dot pending"></span> Publicación automática: pendiente de credenciales y aprobación API</p><p class="muted">No compartas contraseñas de tus redes aquí. Las conexiones reales se realizarán mediante autorización oficial OAuth.</p></div>
+</section>
 </main>
 </div>
+<div class="modal-bg" id="authBg"><div class="modal auth-modal"><div class="auth-brand"><div class="brandmark">N</div><div><strong>NXR SIGNAL</strong><small>Tu centro de control social</small></div></div><div class="auth-tabs"><button type="button" class="active" id="loginTab">Iniciar sesión</button><button type="button" id="signupTab">Crear cuenta</button></div><form id="authForm"><div class="field" id="nameField" hidden><label>Nombre</label><input name="name" autocomplete="name" placeholder="Tu nombre"></div><div class="field"><label>Correo electrónico</label><input name="email" type="email" required autocomplete="email" placeholder="tu@correo.com"></div><div class="field"><label>Contraseña</label><input name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="Mínimo 8 caracteres"></div><p class="auth-message" id="authMessage">Tus datos de acceso se gestionan de forma segura.</p><div class="modal-actions"><button type="button" class="btn" id="closeAuth">Cancelar</button><button type="submit" class="btn primary" id="authSubmit">Entrar</button></div></form><button class="auth-forgot" id="forgotBtn" type="button">¿Olvidaste tu contraseña?</button></div></div>
 <div class="modal-bg" id="modalBg"><div class="modal"><h2 id="modalTitle">Nueva publicación</h2><form id="postForm"><div class="formgrid">
 <div class="field full"><label>Texto / título *</label><textarea name="title" required placeholder="¿Qué vas a publicar?"></textarea></div>
 <div class="field"><label>Marca</label><select name="brand" id="formBrand"></select></div>
@@ -79,6 +96,28 @@ main{padding:30px clamp(16px,3vw,40px);max-width:1600px;width:100%;margin:auto}.
 <div class="field full"><label>Notas / hashtags</label><input name="notes" placeholder="#ideas, notas de diseño, link del archivo..."></div>
 </div><div class="modal-actions"><button type="button" class="btn" id="cancelModal">Cancelar</button><button type="submit" class="btn primary">Guardar publicación</button></div></form></div></div>
 <div class="toast" id="toast"></div>
+<style>
+/* NXR SIGNAL visual refresh */
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#17263c;--line:#263a53;--accent:#55e6c1;--blue:#6ba8ff;--muted:#91a4bf}
+body{background:radial-gradient(ellipse at 75% -10%,#173c50 0,transparent 32%),radial-gradient(ellipse at 0 20%,#172343 0,transparent 34%),var(--bg)}
+.sidebar{background:rgba(8,14,25,.94);backdrop-filter:blur(18px);border-right-color:#1d3046}
+.brandmark{box-shadow:0 0 24px #55e6c133}
+.nav button{transition:.2s;border:1px solid transparent}.nav button.active{background:linear-gradient(90deg,#55e6c11a,#55e6c105);border-color:#55e6c12a}
+.card{background:linear-gradient(145deg,#121f32,#0e1727);border-color:#243850;box-shadow:0 12px 32px #00000012}
+.btn{transition:.2s}.btn.primary{box-shadow:0 7px 22px #55e6c126}.btn:not(.primary):hover{border-color:#55e6c177}
+.kpi-value{letter-spacing:-1.2px}.title h1{font-size:29px}
+.social-intro{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;overflow:hidden;min-height:170px;background:radial-gradient(circle at 85% 50%,#55e6c125,transparent 28%),linear-gradient(110deg,#13283b,#101a2c)}
+.social-intro h2{font-size:23px;margin:8px 0}.social-intro p{max-width:640px;margin:0}.social-orbit{font-size:80px;font-weight:900;color:#55e6c1;opacity:.75;text-shadow:0 0 45px #55e6c166;margin:0 34px}
+.social-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}
+.social-card{display:flex;align-items:center;gap:12px;padding:17px;background:linear-gradient(145deg,#142238,#0f1929);border:1px solid #263a53;border-radius:14px;color:var(--text);text-decoration:none;transition:.2s}
+.social-card:hover{transform:translateY(-3px);border-color:#55e6c188;box-shadow:0 12px 30px #0004}.social-card span:nth-child(2){display:grid;gap:3px;flex:1}.social-card small{color:var(--muted);font-size:11px}.social-card>b{color:var(--muted)}
+.social-symbol{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;font-size:20px;font-weight:800;background:#22334b}
+.facebook{color:#8ab6ff}.instagram{color:#f1a1d2}.tiktok{color:#fff}.youtube{color:#ff8c8c}.linkedin{color:#8ab6ff}.pinterest{color:#ff8d9c}.xnet{color:#fff}.whatsapp{color:#79e3a2}
+.api-note{margin-top:14px}.api-note p{margin:9px 0;color:#c0cce0;font-size:13px}.connection-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#55e6c1;margin-right:8px}.connection-dot.pending{background:#e9b66c}
+.auth-modal{width:min(440px,100%);padding:26px}.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.auth-brand>div:last-child{display:grid;gap:3px}.auth-brand small{font-size:11px;color:var(--muted)}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#0b1422;padding:4px;border-radius:10px;margin-bottom:20px}.auth-tabs button{border:0;background:transparent;color:var(--muted);padding:10px;border-radius:8px}.auth-tabs button.active{background:#1c3046;color:#fff}.auth-modal form{display:grid;gap:13px}.auth-message{font-size:12px;color:var(--muted);min-height:18px;margin:0}.auth-forgot{display:block;margin:14px auto 0;background:none;border:0;color:var(--accent);font-size:12px;cursor:pointer}
+@media(max-width:1100px){.social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.social-grid{grid-template-columns:1fr}.social-orbit{font-size:55px;margin:0 8px}.social-intro h2{font-size:19px}.title h1{font-size:24px}}
+</style>
 <script>
 const seedBrands=[{id:"nj",name:"NJ Asociados",desc:"Marketing promocional y BTL",color:"#56e0bd"},{id:"nova",name:"NOVA IA",desc:"Educación y tecnología",color:"#a78bfa"},{id:"for",name:"Final Of Reason",desc:"Proyecto musical",color:"#ff7ab8"}];
 const seedPosts=[
@@ -91,10 +130,12 @@ const seedPosts=[
 ];
 function localDateString(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${day}`}
 function dateOffset(n){let d=new Date();d.setDate(d.getDate()+n);return localDateString(d)}
-let data=JSON.parse(localStorage.getItem("nxr_signal_data")||"null")||{brands:seedBrands,posts:seedPosts};
+let storageKey="nxr_signal_data";
+let data=JSON.parse(localStorage.getItem(storageKey)||"null")||{brands:seedBrands,posts:seedPosts};
+let currentUser=null, authClient=null;
 let activeBrand="all", calendarDate=new Date(), editId=null;
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
-function save(){localStorage.setItem("nxr_signal_data",JSON.stringify(data));renderAll()}
+function save(){localStorage.setItem(storageKey,JSON.stringify(data));renderAll()}
 function fmt(n){return new Intl.NumberFormat("es-MX").format(n)}
 function toast(msg){let t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
 function brandOptions(){let opts='<option value="all">Todas las marcas</option>'+data.brands.map(b=>`<option>${escapeHtml(b.name)}</option>`).join("");$("#brandSelect").innerHTML=opts;$("#formBrand").innerHTML=data.brands.map(b=>`<option>${escapeHtml(b.name)}</option>`).join("")}
@@ -144,5 +185,19 @@ window.editBrand=id=>{let b=data.brands.find(x=>x.id===id);if(!b)return;let name
 window.deleteBrand=id=>{let b=data.brands.find(x=>x.id===id);if(!b)return;const linked=data.posts.filter(p=>p.brand===b.name).length;if(linked){alert(`No se puede eliminar "${b.name}" porque tiene ${linked} publicación(es) asociadas. Reasigna o elimina esas publicaciones primero.`);return}if(!confirm(`¿Eliminar la marca "${b.name}"?`))return;data.brands=data.brands.filter(x=>x.id!==id);if(activeBrand===b.name)activeBrand="all";save();toast("Marca eliminada")};
 $("#exportBtn").onclick=()=>{let rows=[["Título","Marca","Plataforma","Fecha","Hora","Estado","Alcance","Interacciones","Notas"],...postsFiltered().map(p=>[p.title,p.brand,p.platform,p.date,p.time,p.status,p.reach,p.engagement,p.notes])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\n");let blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="nxr_signal_publicaciones.csv";a.click();URL.revokeObjectURL(a.href)};
 renderAll();window.addEventListener("resize",renderKpis);
+
+// NXR account authentication (Neon Auth / Better Auth)
+const AUTH_URL="https://ep-summer-scene-bdegrwxn.neonauth.c-8.us-east-2.aws.neon.tech/nxr_signal/auth";
+let authMode="login";
+const authBg=$("#authBg");
+function authMessage(message,error=false){const el=$("#authMessage");el.textContent=message;el.style.color=error?"#ff9a9a":"var(--muted)"}
+function setAuthMode(mode){authMode=mode;$("#loginTab").classList.toggle("active",mode==="login");$("#signupTab").classList.toggle("active",mode==="signup");$("#nameField").hidden=mode!=="signup";$("#authSubmit").textContent=mode==="signup"?"Crear cuenta":"Entrar";$("#forgotBtn").hidden=mode==="signup";$("#authForm").elements.password.autocomplete=mode==="signup"?"new-password":"current-password";authMessage(mode==="signup"?"Crea tu cuenta con correo y una contraseña de al menos 8 caracteres.":"Accede a tu espacio de trabajo.");}
+function openAuth(){authBg.classList.add("show")}
+function setUser(user){currentUser=user;const btn=$("#accountBtn");if(user){btn.textContent=user.name||user.email;btn.title="Cerrar sesión";storageKey="nxr_signal_user_"+user.id;data=JSON.parse(localStorage.getItem(storageKey)||"null")||{brands:seedBrands,posts:[]};save()}else{btn.textContent="Iniciar sesión";btn.title="";storageKey="nxr_signal_data";data=JSON.parse(localStorage.getItem(storageKey)||"null")||{brands:seedBrands,posts:seedPosts};renderAll()}}
+$("#accountBtn").onclick=async()=>{if(currentUser){if(confirm("¿Cerrar sesión?")){const {error}=await authClient.signOut();if(error)toast("No se pudo cerrar sesión");else{setUser(null);toast("Sesión cerrada")}}}else openAuth()};
+$("#loginTab").onclick=()=>setAuthMode("login");$("#signupTab").onclick=()=>setAuthMode("signup");$("#closeAuth").onclick=()=>authBg.classList.remove("show");authBg.onclick=e=>{if(e.target===authBg)authBg.classList.remove("show")};
+$("#authForm").onsubmit=async e=>{e.preventDefault();if(!authClient){authMessage("No se pudo cargar el servicio de cuentas. Recarga la página.",true);return}const f=new FormData(e.target),email=String(f.get("email")).trim(),password=String(f.get("password"));$("#authSubmit").disabled=true;authMessage("Procesando…");try{const result=authMode==="signup"?await authClient.signUp.email({name:String(f.get("name")||email.split("@")[0]),email,password}):await authClient.signIn.email({email,password});if(result.error){authMessage(result.error.message||"No se pudo completar el acceso.",true);return}const session=await authClient.getSession();setUser(session.data?.user||result.data?.user);authBg.classList.remove("show");toast(authMode==="signup"?"Cuenta creada":"Sesión iniciada")}catch(err){authMessage(err.message||"Error de conexión con el servicio de cuentas.",true)}finally{$("#authSubmit").disabled=false}};
+$("#forgotBtn").onclick=async()=>{const email=$("#authForm").elements.email.value.trim();if(!email){authMessage("Escribe primero tu correo electrónico.",true);return}try{const {error}=await authClient.requestPasswordReset({email,redirectTo:location.origin});authMessage(error?.message||"Si la cuenta existe, recibirás instrucciones para restablecer la contraseña.")}catch(err){authMessage(err.message||"No se pudo solicitar el restablecimiento.",true)}};
+(async()=>{try{const mod=await import("https://esm.sh/@neon/auth@latest");authClient=mod.createAuthClient(AUTH_URL);const session=await authClient.getSession();if(session.data?.user)setUser(session.data.user);else setAuthMode("login")}catch(err){console.error("NXR Auth:",err);authMessage("Servicio de cuentas temporalmente no disponible.",true)}})();
 </script>
 </body></html>
