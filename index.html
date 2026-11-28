@@ -49,7 +49,75 @@ main{padding:30px clamp(16px,3vw,40px);max-width:1600px;width:100%;margin:auto}.
 @media(max-width:850px){.landing-main{grid-template-columns:1fr;padding-top:55px}.landing-copy{max-width:700px}.landing-visual{min-height:380px}.visual-window{max-width:520px}.landing-footnote{margin-top:40px}}
 @media(max-width:550px){.landing-header{padding:0 18px;height:70px}.landing-main{padding:48px 20px 30px;gap:10px}.landing-copy h1{font-size:48px;letter-spacing:-2.5px}.landing-copy>p{font-size:15px}.landing-visual{min-height:300px}.visual-window{transform:none}.visual-content{padding:17px}.visual-body{grid-template-columns:45px 1fr;min-height:270px}.visual-sidebar{gap:15px}.visual-sidebar b,.visual-sidebar i{width:19px;height:19px}.note-one{right:0;top:20px}.note-two{bottom:12px}.landing-footer{padding:18px 20px;flex-direction:column}}
 </style>
-<link rel="icon" type="image/svg+xml" href="favicon.svg"></head>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style id="midnight-purple-theme">
+:root{
+ --bg:#100D1C;--panel:#1B1730;--panel2:#241E3B;--line:#39304F;
+ --text:#F4F0FF;--muted:#A39BB9;--accent:#A78BFA;--blue:#8B9CFF;
+ --purple:#C4A7FF;--pink:#E879F9;--orange:#F2B879;
+ color-scheme:dark;
+}
+body{background:radial-gradient(ellipse at top left,#292044 0,transparent 42%),var(--bg);color:var(--text)}
+.sidebar{background:#120F20;border-color:var(--line)}
+.brandmark{background:linear-gradient(135deg,#A78BFA,#E879F9);color:#160F24}
+.nav button.active,.nav button:hover{background:#2B2342;color:var(--text)}
+.nav button.active{box-shadow:inset 3px 0 var(--accent)}
+.sidebar-bottom,.workspace select,.filters select{background:#1B1730;border-color:var(--line)}
+.btn{background:#241E3B;border-color:#403657}
+.btn.primary{background:linear-gradient(110deg,#A78BFA,#C084FC);border-color:#A78BFA;color:#170F25}
+.card{background:linear-gradient(145deg,#1B1730,#171326);border-color:#39304F}
+.kpi-icon,.platform-icon{background:#302747;color:#D8C8FF}
+.trend,.landing-secondary:hover{color:#C4A7FF}
+.bar{background:#39304F}.bar span{background:linear-gradient(90deg,#A78BFA,#E879F9)}
+.status{background:#302747;color:#D8C8FF}
+.status.Draft{background:#302747;color:#C4B5FD}
+.status.Scheduled{background:#282744;color:#A5B4FC}
+.status.Published{background:#302747;color:#D8C8FF}
+.status.Idea{background:#3A2340;color:#F0ABFC}
+.day-name{background:#241E3B}
+.day{background:#171326;border-color:#302744}.day:hover{background:#241E3B}
+.event{background:#34264C;color:#D8C8FF}
+.event.fb{background:#282744;color:#A5B4FC}
+.event.ig{background:#3A2340;color:#F0ABFC}
+.event.tt{background:#302744;color:#D8C8FF}
+.modal-bg{background:#090711dd}
+.modal{background:#1B1730;border-color:#403657}
+.field input,.field select,.field textarea{background:#120F20;border-color:#39304F}
+.toast{background:#302747;border-color:#7055A6;color:#F4F0FF}
+.demo-notice{border-color:#7055A6;background:#2B2342;color:#E5D5FF}
+.sample-tag{border-color:#7055A6;color:#E5D5FF}
+.landing{background:radial-gradient(ellipse at 75% 45%,#4B2B69 0,transparent 31%),radial-gradient(ellipse at 10% 0%,#292044 0,transparent 35%),#100D1C}
+.landing-header,.landing-footer{border-color:#ffffff12}
+.landing-header .btn{background:#241E3B}
+.eyebrow{color:#B8ACD0}.eyebrow i{background:#A78BFA;box-shadow:0 0 14px #A78BFA}
+.landing-copy h1 em{color:#C4A7FF}
+.landing-actions .btn.primary{background:linear-gradient(110deg,#A78BFA,#E879F9);border-color:#A78BFA;color:#170F25}
+.landing-secondary{color:#D0C7E2}.landing-secondary:hover{color:#E879F9}
+.landing-footnote span,.landing-footer span:first-child{color:#C4A7FF}
+.visual-glow{background:#A78BFA20}
+.visual-window{border-color:#51416D;background:linear-gradient(145deg,#292044,#171326)}
+.visual-top b span{color:#C4A7FF}
+.visual-sidebar{background:#120F20}
+.visual-sidebar b{background:#A78BFA}
+.visual-sidebar b,.visual-sidebar i{background-color:#392D50}
+.visual-sidebar b{background:#A78BFA}
+.visual-stats i{background:linear-gradient(130deg,#302747,#241E3B)}
+.visual-chart{border-color:#ffffff16}
+.visual-chart span{background:linear-gradient(#A78BFA,#A78BFA22)}
+.visual-bottom i{border-color:#ffffff16}
+.floating-note{background:#241E3B;border-color:#51416D;color:#F4F0FF}
+.floating-note b{color:#C4A7FF}
+.api-note{background:linear-gradient(145deg,#1B1730,#171326)}
+.connection-dot{background:#A78BFA}.connection-dot.pending{background:#D6A7F5}
+.social-intro{background:radial-gradient(circle at 85% 50%,#A78BFA25,transparent 28%),linear-gradient(110deg,#292044,#171326)}
+.social-orbit{color:#C4A7FF;text-shadow:0 0 45px #A78BFA66}
+.social-card{background:linear-gradient(145deg,#292044,#171326);border-color:#403657}
+.social-card:hover{border-color:#A78BFA88}
+.facebook,.linkedin{color:#A5B4FC}.instagram{color:#F0ABFC}.tiktok,.xnet{color:#F4F0FF}
+.youtube{color:#FCA5A5}.pinterest{color:#F9A8D4}.whatsapp{color:#86EFAC}
+@media(prefers-reduced-motion:no-preference){.btn,.nav button,.social-card{transition:background .18s,border-color .18s,transform .18s,filter .18s}}
+</style>
+</head>
 <body>
 <section class="landing" id="landing">
   <header class="landing-header">
