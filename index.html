@@ -165,15 +165,6 @@ body{background:radial-gradient(ellipse at 75% -10%,#173c50 0,transparent 32%),r
 @media(max-width:700px){.social-grid{grid-template-columns:1fr}.social-orbit{font-size:55px;margin:0 8px}.social-intro h2{font-size:19px}.title h1{font-size:24px}}
 </style>
 <script>
-const seedBrands=[];
-const seedPosts=[
-{id:1,title:"Tu marca también habla cuando tú no estás",brand:"NJ Asociados",platform:"Instagram",date:dateOffset(-2),time:"12:00",status:"Published",reach:5400,engagement:312,notes:"Post promocional",sample:true},
-{id:2,title:"Ideas que se convierten en experiencias",brand:"NJ Asociados",platform:"Facebook",date:dateOffset(2),time:"10:30",status:"Scheduled",reach:0,engagement:0,notes:"Activación BTL",sample:true},
-{id:3,title:"Aprende creando con IA",brand:"NOVA IA",platform:"Instagram",date:dateOffset(-5),time:"18:00",status:"Published",reach:3800,engagement:265,notes:"Educativo",sample:true},
-{id:4,title:"Nuevo riff / teaser",brand:"Final Of Reason",platform:"YouTube",date:dateOffset(5),time:"20:00",status:"Draft",reach:0,engagement:0,notes:"Teaser vertical",sample:true},
-{id:5,title:"Producto personalizado",brand:"NJ Asociados",platform:"TikTok",date:dateOffset(-10),time:"14:00",status:"Published",reach:7200,engagement:410,notes:"Video corto",sample:true},
-{id:6,title:"Carrusel: creatividad y estrategia",brand:"NOVA IA",platform:"Facebook",date:dateOffset(8),time:"11:00",status:"Idea",reach:0,engagement:0,notes:"Pendiente desarrollar",sample:true}
-];
 function localDateString(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${day}`}
 function dateOffset(n){let d=new Date();d.setDate(d.getDate()+n);return localDateString(d)}
 let storageKey="nxr_signal_data_v2";
