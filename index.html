@@ -26,9 +26,55 @@ main{padding:30px clamp(16px,3vw,40px);max-width:1600px;width:100%;margin:auto}.
 @media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:3px 6px 12px}.workspace{max-width:240px}.nav{display:flex;overflow:auto;margin-top:10px}.nav button{white-space:nowrap;padding:9px 11px}.sidebar-bottom{display:none}main{padding:18px 13px}.topbar{align-items:flex-start;flex-direction:column}.title h1{font-size:23px}.brand-grid{grid-template-columns:1fr}.calendar .day{min-height:65px;padding:5px}.event{font-size:8px;padding:3px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 .demo-notice{margin:0 0 16px;padding:10px 13px;border:1px solid #765b2b;background:#2a2114;color:#f3d49a;border-radius:10px;font-size:12px}.sample-tag{display:inline-block;margin-left:7px;padding:2px 6px;border:1px solid #765b2b;border-radius:5px;color:#f3d49a;font-size:10px;text-transform:uppercase;letter-spacing:.5px}.brand-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.brand-actions .btn{padding:6px 9px;font-size:12px}@media(max-width:700px){.demo-notice{font-size:11px}}
 </style>
+<style>
+[hidden]{display:none!important}
+.landing{min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 75% 45%,#123a43 0,transparent 30%),radial-gradient(ellipse at 10% 0%,#1b294c 0,transparent 34%),#080d18}
+.landing-header{height:84px;max-width:1320px;margin:auto;padding:0 38px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff0d}
+.landing-header .brand{padding:0;font-size:18px}.landing-header .btn{background:#111d2d}
+.landing-main{max-width:1320px;min-height:calc(100vh - 145px);margin:auto;padding:65px 38px 45px;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:35px}
+.landing-copy{max-width:590px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#8fa8ba;font-size:11px;letter-spacing:2px;font-weight:700}.eyebrow i{width:7px;height:7px;border-radius:50%;background:#55e6c1;box-shadow:0 0 14px #55e6c1}
+.landing-copy h1{font-size:clamp(46px,6vw,76px);line-height:1.02;letter-spacing:-3.8px;margin:24px 0 20px;font-weight:800}.landing-copy h1 em{font-style:normal;color:#55e6c1}
+.landing-copy>p{max-width:490px;color:#9aacc1;font-size:17px;line-height:1.75;margin:0}
+.landing-actions{display:flex;align-items:center;gap:22px;margin-top:32px;flex-wrap:wrap}.landing-actions .btn{padding:13px 19px;border-radius:10px}.landing-actions .btn span{margin-left:18px;font-size:18px}.landing-secondary{border:0;background:none;color:#c4d0df;cursor:pointer;padding:12px 0}.landing-secondary:hover{color:#55e6c1}
+.landing-footnote{margin-top:65px;color:#71859d;font-size:11px;letter-spacing:.6px}.landing-footnote span{color:#55e6c1;margin-right:5px;margin-left:12px}.landing-footnote span:first-child{margin-left:0}
+.landing-visual{position:relative;min-height:470px;display:grid;place-items:center}.visual-glow{position:absolute;width:390px;height:390px;border-radius:50%;background:#55e6c11a;filter:blur(65px)}
+.visual-window{position:relative;width:min(100%,550px);border:1px solid #37516b;background:linear-gradient(145deg,#17263a,#0d1727);border-radius:17px;overflow:hidden;box-shadow:0 35px 100px #0008;transform:perspective(1000px) rotateY(-7deg) rotateX(3deg)}
+.visual-top{height:48px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 17px;color:#e8f0fa;font-size:11px;letter-spacing:1px}.visual-top b span{color:#55e6c1}.visual-top>div{display:flex;gap:5px}.visual-top i{width:6px;height:6px;border-radius:50%;background:#61768d}
+.visual-body{display:grid;grid-template-columns:68px 1fr;min-height:320px}.visual-sidebar{background:#0b1422;border-right:1px solid #ffffff0d;display:flex;align-items:center;flex-direction:column;gap:20px;padding:22px 0}.visual-sidebar b,.visual-sidebar i{width:24px;height:24px;border-radius:7px;background:#253b50}.visual-sidebar b{background:#55e6c1}.visual-sidebar i{height:8px}
+.visual-content{padding:27px}.visual-content small{font-size:9px;color:#7993a9;letter-spacing:1.5px}.visual-content>strong{display:block;font-size:23px;margin:7px 0 22px}.visual-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.visual-stats i{height:57px;border:1px solid #ffffff12;border-radius:9px;background:linear-gradient(130deg,#1b3448,#15263a)}
+.visual-chart{height:115px;margin-top:13px;border:1px solid #ffffff12;border-radius:9px;display:flex;align-items:end;justify-content:space-around;padding:15px 12px 0;gap:9px}.visual-chart span{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(#55e6c1,#55e6c122)}.visual-chart span:nth-child(1){height:28%}.visual-chart span:nth-child(2){height:45%}.visual-chart span:nth-child(3){height:35%}.visual-chart span:nth-child(4){height:62%}.visual-chart span:nth-child(5){height:52%}.visual-chart span:nth-child(6){height:78%}.visual-chart span:nth-child(7){height:65%}.visual-chart span:nth-child(8){height:94%}
+.visual-bottom{display:flex;gap:10px;margin-top:12px}.visual-bottom i{height:35px;flex:1;border:1px solid #ffffff12;border-radius:7px}
+.floating-note{position:absolute;background:#15283a;border:1px solid #456079;border-radius:10px;padding:12px 15px;color:#dce9f3;font-size:12px;box-shadow:0 14px 35px #0006}.floating-note b{color:#55e6c1;margin-right:8px}.note-one{top:57px;right:-8px}.note-two{bottom:48px;left:0}
+.landing-footer{max-width:1320px;margin:auto;padding:20px 38px 25px;border-top:1px solid #ffffff0d;display:flex;justify-content:space-between;gap:15px;color:#657c93;font-size:10px;letter-spacing:.7px}.landing-footer span:first-child{color:#55e6c1;font-weight:700}
+@media(max-width:850px){.landing-main{grid-template-columns:1fr;padding-top:55px}.landing-copy{max-width:700px}.landing-visual{min-height:380px}.visual-window{max-width:520px}.landing-footnote{margin-top:40px}}
+@media(max-width:550px){.landing-header{padding:0 18px;height:70px}.landing-main{padding:48px 20px 30px;gap:10px}.landing-copy h1{font-size:48px;letter-spacing:-2.5px}.landing-copy>p{font-size:15px}.landing-visual{min-height:300px}.visual-window{transform:none}.visual-content{padding:17px}.visual-body{grid-template-columns:45px 1fr;min-height:270px}.visual-sidebar{gap:15px}.visual-sidebar b,.visual-sidebar i{width:19px;height:19px}.note-one{right:0;top:20px}.note-two{bottom:12px}.landing-footer{padding:18px 20px;flex-direction:column}}
+</style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"></head>
 <body>
-<div class="app">
+<section class="landing" id="landing">
+  <header class="landing-header">
+    <div class="brand"><div class="brandmark">N</div>NXR SIGNAL</div>
+    <button class="btn" id="landingLogin">Iniciar sesión</button>
+  </header>
+  <main class="landing-main">
+    <div class="landing-copy">
+      <span class="eyebrow"><i></i> SOCIAL MEDIA WORKSPACE</span>
+      <h1>Todas tus redes,<br><em>una sola señal.</em></h1>
+      <p>Organiza tus marcas, planifica contenido y mantén el control de tu presencia digital desde un solo espacio.</p>
+      <div class="landing-actions"><button class="btn primary" id="landingSignup">Crear mi cuenta <span>→</span></button><button class="landing-secondary" id="landingLogin2">Ya tengo una cuenta</button></div>
+      <div class="landing-footnote"><span>01</span> Planifica · <span>02</span> Organiza · <span>03</span> Analiza</div>
+    </div>
+    <div class="landing-visual" aria-hidden="true">
+      <div class="visual-glow"></div>
+      <div class="visual-window"><div class="visual-top"><b>NXR <span>SIGNAL</span></b><div><i></i><i></i><i></i></div></div>
+        <div class="visual-body"><div class="visual-sidebar"><b></b><i></i><i></i><i></i><i></i></div><div class="visual-content"><small>YOUR SOCIAL OVERVIEW</small><strong>Tu espacio digital</strong><div class="visual-stats"><i></i><i></i><i></i></div><div class="visual-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="visual-bottom"><i></i><i></i></div></div></div>
+      </div>
+      <div class="floating-note note-one"><b>✳</b> Contenido organizado</div><div class="floating-note note-two"><b>↗</b> Todas tus marcas</div>
+    </div>
+  </main>
+  <footer class="landing-footer"><span>NXR SIGNAL</span><span>Una plataforma para trabajar mejor tus redes sociales.</span></footer>
+</section>
+<div class="app" id="app" hidden>
 <aside class="sidebar">
 <div class="brand"><div class="brandmark">N</div>NXR SIGNAL</div>
 <div class="workspace"><label>Espacio de trabajo</label><select id="brandSelect"></select></div>
@@ -119,7 +165,7 @@ body{background:radial-gradient(ellipse at 75% -10%,#173c50 0,transparent 32%),r
 @media(max-width:700px){.social-grid{grid-template-columns:1fr}.social-orbit{font-size:55px;margin:0 8px}.social-intro h2{font-size:19px}.title h1{font-size:24px}}
 </style>
 <script>
-const seedBrands=[{id:"nj",name:"NJ Asociados",desc:"Marketing promocional y BTL",color:"#56e0bd"},{id:"nova",name:"NOVA IA",desc:"Educación y tecnología",color:"#a78bfa"},{id:"for",name:"Final Of Reason",desc:"Proyecto musical",color:"#ff7ab8"}];
+const seedBrands=[];
 const seedPosts=[
 {id:1,title:"Tu marca también habla cuando tú no estás",brand:"NJ Asociados",platform:"Instagram",date:dateOffset(-2),time:"12:00",status:"Published",reach:5400,engagement:312,notes:"Post promocional",sample:true},
 {id:2,title:"Ideas que se convierten en experiencias",brand:"NJ Asociados",platform:"Facebook",date:dateOffset(2),time:"10:30",status:"Scheduled",reach:0,engagement:0,notes:"Activación BTL",sample:true},
@@ -130,8 +176,9 @@ const seedPosts=[
 ];
 function localDateString(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${day}`}
 function dateOffset(n){let d=new Date();d.setDate(d.getDate()+n);return localDateString(d)}
-let storageKey="nxr_signal_data";
-let data=JSON.parse(localStorage.getItem(storageKey)||"null")||{brands:seedBrands,posts:seedPosts};
+let storageKey="nxr_signal_data_v2";
+localStorage.removeItem("nxr_signal_data");
+let data=JSON.parse(localStorage.getItem(storageKey)||"null")||{brands:[],posts:[]};
 let currentUser=null, authClient=null;
 let activeBrand="all", calendarDate=new Date(), editId=null;
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
@@ -184,7 +231,8 @@ $("#addBrand").onclick=()=>{let name=(prompt("Nombre de la marca o proyecto:")||
 window.editBrand=id=>{let b=data.brands.find(x=>x.id===id);if(!b)return;let name=(prompt("Nombre de la marca:",b.name)||"").trim();if(!name)return;if(data.brands.some(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase())){toast("Ya existe una marca con ese nombre");return}let desc=prompt("Descripción:",b.desc||"");if(desc===null)return;const oldName=b.name;b.name=name;b.desc=desc;data.posts.forEach(p=>{if(p.brand===oldName)p.brand=name});if(activeBrand===oldName)activeBrand=name;save();toast("Marca actualizada")};
 window.deleteBrand=id=>{let b=data.brands.find(x=>x.id===id);if(!b)return;const linked=data.posts.filter(p=>p.brand===b.name).length;if(linked){alert(`No se puede eliminar "${b.name}" porque tiene ${linked} publicación(es) asociadas. Reasigna o elimina esas publicaciones primero.`);return}if(!confirm(`¿Eliminar la marca "${b.name}"?`))return;data.brands=data.brands.filter(x=>x.id!==id);if(activeBrand===b.name)activeBrand="all";save();toast("Marca eliminada")};
 $("#exportBtn").onclick=()=>{let rows=[["Título","Marca","Plataforma","Fecha","Hora","Estado","Alcance","Interacciones","Notas"],...postsFiltered().map(p=>[p.title,p.brand,p.platform,p.date,p.time,p.status,p.reach,p.engagement,p.notes])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\n");let blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="nxr_signal_publicaciones.csv";a.click();URL.revokeObjectURL(a.href)};
-renderAll();window.addEventListener("resize",renderKpis);
+if(currentUser){$("#landing").hidden=true;$("#app").hidden=false}else{$("#app").hidden=true;$("#landing").hidden=false}
+renderAll();window.addEventListener("resize",()=>{if(!$("#app").hidden)renderKpis()});
 
 // NXR account authentication (Neon Auth / Better Auth)
 const AUTH_URL="https://ep-summer-scene-bdegrwxn.neonauth.c-8.us-east-2.aws.neon.tech/nxr_signal/auth";
@@ -193,8 +241,10 @@ const authBg=$("#authBg");
 function authMessage(message,error=false){const el=$("#authMessage");el.textContent=message;el.style.color=error?"#ff9a9a":"var(--muted)"}
 function setAuthMode(mode){authMode=mode;$("#loginTab").classList.toggle("active",mode==="login");$("#signupTab").classList.toggle("active",mode==="signup");$("#nameField").hidden=mode!=="signup";$("#authSubmit").textContent=mode==="signup"?"Crear cuenta":"Entrar";$("#forgotBtn").hidden=mode==="signup";$("#authForm").elements.password.autocomplete=mode==="signup"?"new-password":"current-password";authMessage(mode==="signup"?"Crea tu cuenta con correo y una contraseña de al menos 8 caracteres.":"Accede a tu espacio de trabajo.");}
 function openAuth(){authBg.classList.add("show")}
-function setUser(user){currentUser=user;const btn=$("#accountBtn");if(user){btn.textContent=user.name||user.email;btn.title="Cerrar sesión";storageKey="nxr_signal_user_"+user.id;data=JSON.parse(localStorage.getItem(storageKey)||"null")||{brands:seedBrands,posts:[]};save()}else{btn.textContent="Iniciar sesión";btn.title="";storageKey="nxr_signal_data";data=JSON.parse(localStorage.getItem(storageKey)||"null")||{brands:seedBrands,posts:seedPosts};renderAll()}}
-$("#accountBtn").onclick=async()=>{if(currentUser){if(confirm("¿Cerrar sesión?")){const {error}=await authClient.signOut();if(error)toast("No se pudo cerrar sesión");else{setUser(null);toast("Sesión cerrada")}}}else openAuth()};
+function setUser(user){currentUser=user;const btn=$("#accountBtn");if(user){btn.textContent=user.name||user.email;btn.title="Cerrar sesión";$("#landing").hidden=true;$("#app").hidden=false;storageKey="nxr_signal_user_v2_"+user.id;data=JSON.parse(localStorage.getItem(storageKey)||"null")||{brands:[],posts:[]};renderAll();localStorage.setItem(storageKey,JSON.stringify(data))}else{btn.textContent="Iniciar sesión";btn.title="";$("#app").hidden=true;$("#landing").hidden=false;storageKey="nxr_signal_data_v2";data={brands:[],posts:[]}}}
+$("#accountBtn").onclick=async()=>{if(currentUser){if(confirm("¿Cerrar sesión?")){const {error}=await authClient.signOut();if(error)toast("No se pudo cerrar sesión");else setUser(null)}}else openAuth()};
+$("#landingLogin").onclick=$("#landingLogin2").onclick=()=>{setAuthMode("login");openAuth()};
+$("#landingSignup").onclick=()=>{setAuthMode("signup");openAuth()};
 $("#loginTab").onclick=()=>setAuthMode("login");$("#signupTab").onclick=()=>setAuthMode("signup");$("#closeAuth").onclick=()=>authBg.classList.remove("show");authBg.onclick=e=>{if(e.target===authBg)authBg.classList.remove("show")};
 $("#authForm").onsubmit=async e=>{e.preventDefault();if(!authClient){authMessage("No se pudo cargar el servicio de cuentas. Recarga la página.",true);return}const f=new FormData(e.target),email=String(f.get("email")).trim(),password=String(f.get("password"));$("#authSubmit").disabled=true;authMessage("Procesando…");try{const result=authMode==="signup"?await authClient.signUp.email({name:String(f.get("name")||email.split("@")[0]),email,password}):await authClient.signIn.email({email,password});if(result.error){authMessage(result.error.message||"No se pudo completar el acceso.",true);return}const session=await authClient.getSession();setUser(session.data?.user||result.data?.user);authBg.classList.remove("show");toast(authMode==="signup"?"Cuenta creada":"Sesión iniciada")}catch(err){authMessage(err.message||"Error de conexión con el servicio de cuentas.",true)}finally{$("#authSubmit").disabled=false}};
 $("#forgotBtn").onclick=async()=>{const email=$("#authForm").elements.email.value.trim();if(!email){authMessage("Escribe primero tu correo electrónico.",true);return}try{const {error}=await authClient.requestPasswordReset({email,redirectTo:location.origin});authMessage(error?.message||"Si la cuenta existe, recibirás instrucciones para restablecer la contraseña.")}catch(err){authMessage(err.message||"No se pudo solicitar el restablecimiento.",true)}};
